@@ -1,0 +1,40 @@
+<!doctype html><html><head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Docs · Plant Disease Detector</title>
+  <link rel="stylesheet" href="/static/assets/app.css">
+</head><body>
+<header class="nav">
+  <div class="wrap">
+    <div class="brand"><div class="logo"></div><strong>Plant Disease Detector</strong></div>
+    <nav style="display:flex;gap:8px;margin-left:auto">
+      <a href="/" data-nav>Home</a><a href="/predict" data-nav>Detect</a><a href="/history" data-nav>History</a><a href="/docs" data-nav>Docs</a><a href="/about" data-nav>About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="card">
+    <h2>API & Model Documentation</h2>
+    <h3>Endpoint</h3>
+    <p><code>POST /api/predict</code> — form-data key <code>file</code> = image (JPG/PNG/WEBP)</p>
+    <h3>Response</h3>
+    <pre class="meta">{
+  "predicted_label": "Tomato___Late_blight",
+  "confidence": 0.94,
+  "top3": [{"label":"...","p":0.94}, ...]
+}</pre>
+    <h3>Model</h3>
+    <ul>
+      <li>Backbone: MobileNetV2 (ImageNet), fine-tuned</li>
+      <li>Input: 224×224 RGB</li>
+      <li>Loss: categorical_crossentropy; Optimizer: Adam</li>
+      <li>Augmentations: rotation, shift, zoom, brightness, flip</li>
+    </ul>
+    <h3>Classes</h3>
+    <p class="meta">Loaded from <code>classes.json</code> generated at training time to preserve label order.</p>
+  </div>
+</main>
+
+<footer>For internal demo (local server). Replace with Swagger/OpenAPI when you add more endpoints.</footer>
+<script src="/static/assets/app.js"></script>
+</body></html>

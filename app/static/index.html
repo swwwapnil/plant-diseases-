@@ -1,0 +1,31 @@
+<!doctype html><html><head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Home · Plant Disease Detector</title>
+  <link rel="stylesheet" href="/static/assets/app.css">
+</head><body>
+<header class="nav">
+  <div class="wrap">
+    <div class="brand"><div class="logo"></div><strong>Plant Disease Detector</strong></div>
+    <nav style="display:flex;gap:8px;margin-left:auto">
+      <a href="/" data-nav>Home</a><a href="/predict" data-nav>Detect</a><a href="/history" data-nav>History</a><a href="/docs" data-nav>Docs</a><a href="/about" data-nav>About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="card" style="text-align:center">
+    <h1>AI-powered Leaf Disease Detection</h1>
+    <p class="meta">Upload a leaf photo and get instant prediction with confidence and care tips.</p>
+    <p><a class="btn primary" href="/predict">Start Detecting</a> <a class="btn" href="/docs">View Docs</a></p>
+  </div>
+
+  <div class="grid" style="margin-top:16px">
+    <div class="card"><h3>Fast & Local</h3><p>Runs on your machine with a lightweight Flask API and a deep learning model.</p></div>
+    <div class="card"><h3>History</h3><p>Recent predictions are saved in your browser — export to CSV anytime.</p></div>
+    <div class="card"><h3>Extendable</h3><p>Schema & architecture ready for MySQL storage and more crops.</p></div>
+  </div>
+</main>
+
+<footer>© 2025 Plant Disease Detector · Localhost build</footer>
+<script src="/static/assets/app.js"></script>
+</body></html>

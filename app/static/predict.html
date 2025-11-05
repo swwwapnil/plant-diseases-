@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Detect · Plant Disease Detector</title>
+  <link rel="stylesheet" href="/static/assets/app.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <div class="brand"><div class="logo"></div><strong>Plant Disease Detector</strong></div>
+    <nav style="display:flex;gap:8px;margin-left:auto">
+      <a href="/" data-nav>Home</a>
+      <a href="/predict" data-nav>Detect</a>
+      <a href="/history" data-nav>History</a>
+      <a href="/docs" data-nav>Docs</a>
+      <a href="/about" data-nav>About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="grid">
+    <section class="card">
+      <h2>Upload Leaf Image</h2>
+      <div id="drop" class="drop" tabindex="0" aria-label="Upload a leaf image">
+        <div>
+          <p><strong>Drag & drop</strong> a leaf image here, or</p>
+          <p><button class="btn" id="pickBtn" type="button">Choose file</button></p>
+          <p class="meta">JPG/PNG/WEBP · up to 10MB</p>
+        </div>
+        <input type="file" id="fileInput" accept="image/*" hidden>
+      </div>
+
+      <div id="previewWrap" style="margin-top:14px;display:none">
+        <img id="preview" class="preview" alt="Preview"/>
+        <p id="meta" class="meta"></p>
+      </div>
+
+      <div style="display:flex;gap:12px;justify-content:center;margin-top:12px">
+        <button class="btn primary" id="predictBtn" type="button" disabled>Detect Disease</button>
+        <button class="btn" id="clearBtn" type="button" disabled>Clear</button>
+      </div>
+    </section>
+
+    <aside class="card">
+      <div class="meta" id="status">No prediction yet.</div>
+
+      <!-- 🆕 NEW: Crop info line -->
+      <p id="cropInfo" class="meta" style="margin:.3rem 0 0;font-weight:500"></p>
+
+      <h3 id="predLabel" style="margin:.2rem 0 0"></h3>
+      <div class="bar" aria-label="Confidence"><div id="bar"></div></div>
+      <p id="confText" class="meta" style="margin:.4rem 0 0"></p>
+
+      <h3 style="margin-top:14px">Care & Remedies</h3>
+      <div id="remedies" class="meta">Upload an image to see tailored tips.</div>
+    </aside>
+  </div>
+</main>
+
+<script src="/static/assets/app.js"></script>
+</body>
+</html>

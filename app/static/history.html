@@ -1,0 +1,36 @@
+<!doctype html><html><head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>History · Plant Disease Detector</title>
+  <link rel="stylesheet" href="/static/assets/app.css">
+</head><body>
+<header class="nav">
+  <div class="wrap">
+    <div class="brand"><div class="logo"></div><strong>Plant Disease Detector</strong></div>
+    <nav style="display:flex;gap:8px;margin-left:auto">
+      <a href="/" data-nav>Home</a><a href="/predict" data-nav>Detect</a><a href="/history" data-nav>History</a><a href="/docs" data-nav>Docs</a><a href="/about" data-nav>About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="card">
+    <h2>Prediction History (Local)</h2>
+    <p class="meta">Saved in your browser storage. Export to CSV or clear anytime.</p>
+    <div style="display:flex;gap:10px;margin:8px 0">
+      <button class="btn" id="btnExport" type="button">Export CSV</button>
+      <button class="btn" id="btnClear" type="button">Clear</button>
+    </div>
+
+    <div id="empty" class="meta" style="display:none;margin-top:10px">No records yet. Go to the <a class="link" href="/predict">Detect</a> page and run a prediction.</div>
+
+    <table class="table">
+      <thead><tr><th>Image</th><th>File</th><th>Label</th><th>Confidence</th><th>Date & Time</th></tr></thead>
+      <tbody id="histRows"></tbody>
+    </table>
+  </div>
+</main>
+
+<footer>Data is temporary (localStorage). MySQL integration can replace this later.</footer>
+<script src="/static/assets/app.js"></script>
+<script>window.PDD.initHistoryPage();</script>
+</body></html>

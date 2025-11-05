@@ -1,0 +1,33 @@
+:root{
+  --bg:#0b1220; --card:#121a2a; --muted:#9fb0d3; --accent:#6ee7b7; --danger:#ff6b6b; --text:#e6efff;
+  --primary1:#1e8a61; --primary2:#2563eb; --border:#1f2a44;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(180deg,#0b1220,#58751b);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--text)}
+.container{max-width:1000px;margin:0 auto;padding:24px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.grid{display:grid;gap:16px}
+.btn{background:#1e2a45;border:1px solid #2a3b61;color:#dfe8ff;padding:10px 16px;border-radius:12px;cursor:pointer}
+.btn.primary{background:linear-gradient(180deg,var(--primary1),var(--primary2));border-color:#2b4fd1}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.link{color:var(--accent);text-decoration:none}
+.meta{font-size:13px;color:var(--muted)}
+h1,h2,h3{margin:0 0 8px 0}
+header.nav{position:sticky;top:0;z-index:10;background:#0c1426cc;border-bottom:1px solid var(--border);backdrop-filter:blur(8px)}
+.nav .wrap{display:flex;align-items:center;gap:18px;max-width:1100px;margin:0 auto;padding:12px 20px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#3b82f6,#22c55e)}
+.nav a{color:#dfe8ff;text-decoration:none;padding:8px 10px;border-radius:10px}
+.nav a.active{background:#16233f}
+footer{border-top:1px solid var(--border);margin-top:24px;padding:16px;text-align:center;color:var(--muted)}
+/* components for Predict page */
+.drop{border:2px dashed #2b3b61;border-radius:14px;padding:18px;display:flex;align-items:center;justify-content:center;min-height:240px;text-align:center;color:var(--muted);transition:.2s}
+.drop.dragover{border-color:var(--accent);background:#0f1b2f}
+img.preview{max-width:100%;max-height:320px;border-radius:12px;display:block;margin:0 auto}
+.bar{height:10px;background:#1d2a4a;border-radius:999px;overflow:hidden}
+.bar > div{height:100%;width:0;background:linear-gradient(90deg,#22c55e,#4ade80);transition:width .5s ease}
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{border-bottom:1px solid #22304d;padding:10px;text-align:left}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;background:#143052;color:#b9d1ff;font-size:12px}
+.thumb{width:56px;height:42px;object-fit:cover;border-radius:6px;border:1px solid #2b3b61}
